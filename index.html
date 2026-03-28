@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI Pro — AI-Powered Resume Analyzer & Builder</title>
+    <meta name="description" content="Analyze your resume with AI, get ATS score, improvement tips, job role suggestions, and build an optimized resume.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect width="28" height="28" rx="8" fill="url(#logo-grad)"/>
+                        <path d="M8 8h4v12H8V8zm8 0h4v12h-4V8zm-4 4h4v4h-4v-4z" fill="white" opacity="0.9"/>
+                        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <span>ResumeAI <span class="logo-pro">Pro</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="upload">Upload</a>
+                <a href="#" class="nav-link" data-page="analysis" id="nav-analysis">Analysis</a>
+                <a href="#" class="nav-link" data-page="builder" id="nav-builder">Resume Builder</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page 1: Upload -->
+    <section class="page page-upload active" id="page-upload">
+        <div class="upload-container">
+            <div class="upload-hero">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    AI-Powered Analysis
+                </div>
+                <h1 class="hero-title">
+                    Analyze Your Resume<br>
+                    <span class="gradient-text">Like a Pro Recruiter</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Get instant ATS score, improvement suggestions, job role recommendations, 
+                    and build an optimized resume — all powered by advanced AI.
+                </p>
+            </div>
+
+            <div class="upload-zone-wrapper">
+                <div class="upload-zone" id="upload-zone">
+                    <div class="upload-zone-inner">
+                        <div class="upload-icon-wrapper">
+                            <div class="upload-icon-ring"></div>
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                    <path d="M24 4L24 32M24 4L16 12M24 4L32 12" stroke="url(#upload-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 28v8a4 4 0 004 4h24a4 4 0 004-4v-8" stroke="url(#upload-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <defs><linearGradient id="upload-grad" x1="8" y1="4" x2="40" y2="40"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="upload-title">Drop your resume here</h3>
+                        <p class="upload-subtitle">or click to browse files</p>
+                        <p class="upload-formats">Supports PDF, DOC, DOCX, TXT</p>
+                        <input type="file" id="file-input" accept=".pdf,.doc,.docx,.txt" hidden>
+                    </div>
+                </div>
+
+                <div class="upload-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-text">or upload from</span>
+                    <span class="divider-line"></span>
+                </div>
+
+                <div class="upload-sources">
+                    <button class="source-btn" id="btn-device" title="Upload from Device">
+                        <div class="source-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                        </div>
+                        <span>My Device</span>
+                    </button>
+                    <button class="source-btn" id="btn-gdrive" title="Upload from Google Drive">
+                        <div class="source-icon gdrive">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7.71 3.5L1.15 15l3.43 5.97L11.14 9.47 7.71 3.5zm1.14 0l6.86 11.93H22.86L16 3.5H8.85zM16.57 16.5H3.72L.29 22.47h20l3.43-5.97h-7.15z"/>
+                            </svg>
+                        </div>
+                        <span>Google Drive</span>
+                    </button>
+                    <button class="source-btn" id="btn-dropbox" title="Upload from Dropbox">
+                        <div class="source-icon dropbox">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2L6 6l6 4-6 4 6 4 6-4-6-4 6-4-6-4zm-6 4l6-4 6 4-6 4-6-4zm6 8l-6-4-6 4 6 4 6-4zm0 0l6-4 6 4-6 4-6-4z"/>
+                            </svg>
+                        </div>
+                        <span>Dropbox</span>
+                    </button>
+                    <button class="source-btn" id="btn-onedrive" title="Upload from OneDrive">
+                        <div class="source-icon onedrive">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+                            </svg>
+                        </div>
+                        <span>OneDrive</span>
+                    </button>
+                    <button class="source-btn" id="btn-linkedin" title="Import from LinkedIn">
+                        <div class="source-icon linkedin">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </div>
+                        <span>LinkedIn</span>
+                    </button>
+                </div>
+
+                <!-- File Selected Preview -->
+                <div class="file-preview hidden" id="file-preview">
+                    <div class="file-info">
+                        <div class="file-icon-wrapper">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <rect x="4" y="2" width="24" height="28" rx="3" fill="#6366f1" opacity="0.15"/>
+                                <rect x="4" y="2" width="24" height="28" rx="3" stroke="#6366f1" stroke-width="1.5"/>
+                                <path d="M10 12h12M10 16h12M10 20h8" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="file-details">
+                            <span class="file-name" id="file-name">resume.pdf</span>
+                            <span class="file-size" id="file-size">245 KB</span>
+                        </div>
+                        <button class="file-remove" id="file-remove" title="Remove file">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="10" cy="10" r="8"/><path d="M7 7l6 6M13 7l-6 6"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="analyze-btn" id="analyze-btn">
+                        <span class="btn-text">Analyze My Resume</span>
+                        <span class="btn-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M4 10h12M12 4l6 6-6 6"/>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="2.5">0</div>
+                    <div class="stat-suffix">M+</div>
+                    <div class="stat-label">Resumes Analyzed</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="95">0</div>
+                    <div class="stat-suffix">%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-suffix">+</div>
+                    <div class="stat-label">Job Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Screen -->
+    <section class="page page-loading" id="page-loading">
+        <div class="loading-container">
+            <div class="loading-card">
+                <div class="loading-animation">
+                    <div class="scanner-doc">
+                        <div class="scanner-page">
+                            <div class="scanner-line-1"></div>
+                            <div class="scanner-line-2"></div>
+                            <div class="scanner-line-3"></div>
+                            <div class="scanner-line-4"></div>
+                            <div class="scanner-line-5"></div>
+                        </div>
+                        <div class="scanner-beam"></div>
+                    </div>
+                </div>
+                <h2 class="loading-title">Analyzing Your Resume</h2>
+                <p class="loading-subtitle" id="loading-status">Parsing document content...</p>
+                <div class="loading-progress">
+                    <div class="loading-progress-bar" id="loading-progress-bar"></div>
+                </div>
+                <div class="loading-steps">
+                    <div class="loading-step active" id="step-parse">
+                        <div class="step-indicator"></div>
+                        <span>Parsing Content</span>
+                    </div>
+                    <div class="loading-step" id="step-analyze">
+                        <div class="step-indicator"></div>
+                        <span>AI Analysis</span>
+                    </div>
+                    <div class="loading-step" id="step-score">
+                        <div class="step-indicator"></div>
+                        <span>Scoring</span>
+                    </div>
+                    <div class="loading-step" id="step-suggest">
+                        <div class="step-indicator"></div>
+                        <span>Generating Suggestions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 2: Analysis Dashboard -->
+    <section class="page page-analysis" id="page-analysis">
+        <div class="analysis-container">
+            <!-- Score Overview Sidebar -->
+            <aside class="score-sidebar" id="score-sidebar">
+                <div class="score-card-main">
+                    <h3 class="score-card-title">Your Score</h3>
+                    <div class="score-circle-wrapper">
+                        <svg class="score-circle" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="url(#score-gradient)" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="339.292" id="score-ring" transform="rotate(-90 60 60)"/>
+                            <defs>
+                                <linearGradient id="score-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#34d399"/>
+                                    <stop offset="50%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#f43f5e"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="score-value">
+                            <span class="score-number" id="score-number">0</span>
+                            <span class="score-total">/100</span>
+                        </div>
+                    </div>
+                    <p class="score-issues" id="score-issues">Calculating...</p>
+                </div>
+
+                <div class="score-categories" id="score-categories">
+                    <!-- Filled by JS -->
+                </div>
+
+                <button class="improve-btn" id="go-to-builder">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M11 1L20 10L11 19M1 10H19"/>
+                    </svg>
+                    Build Improved Resume
+                </button>
+            </aside>
+
+            <!-- Analysis Content -->
+            <main class="analysis-main" id="analysis-main">
+                <!-- Content Section -->
+                <div class="analysis-section" id="section-content">
+                    <div class="section-header">
+                        <div class="section-header-left">
+                            <div class="section-icon content-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 3h14v14H3z"/><path d="M7 7h6M7 10h6M7 13h4"/>
+                                </svg>
+                            </div>
+                            <h2>CONTENT</h2>
+                        </div>
+                        <span class="section-badge" id="content-issues-badge">Analyzing...</span>
+                    </div>
+                    <div class="checklist" id="content-checklist">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Job Role Recommendations -->
+                <div class="analysis-section" id="section-roles">
+                    <div class="section-header">
+                        <div class="section-header-left">
+                            <div class="section-icon roles-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="10" cy="6" r="4"/><path d="M2 18c0-4 3.6-7 8-7s8 3 8 7"/>
+                                </svg>
+                            </div>
+                            <h2>RECOMMENDED JOB ROLES</h2>
+                        </div>
+                    </div>
+                    <div class="job-roles-grid" id="job-roles-grid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Improvement Tips -->
+                <div class="analysis-section" id="section-improvements">
+                    <div class="section-header">
+                        <div class="section-header-left">
+                            <div class="section-icon tips-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 1v2M10 17v2M1 10h2M17 10h2M4 4l1.5 1.5M14.5 14.5L16 16M16 4l-1.5 1.5M5.5 14.5L4 16"/>
+                                    <circle cx="10" cy="10" r="4"/>
+                                </svg>
+                            </div>
+                            <h2>IMPROVEMENT SUGGESTIONS</h2>
+                        </div>
+                    </div>
+                    <div class="improvements-list" id="improvements-list">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- ATS Parse Rate -->
+                <div class="analysis-section" id="section-ats">
+                    <div class="section-header">
+                        <div class="section-header-left">
+                            <div class="section-icon ats-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="16" height="16" rx="2"/><path d="M6 6h8M6 10h5M6 14h8"/>
+                                </svg>
+                            </div>
+                            <h2>ATS PARSE RATE</h2>
+                        </div>
+                    </div>
+                    <div class="ats-detail-card">
+                        <p class="ats-description">
+                            An <strong>Applicant Tracking System</strong> commonly referred to as <strong>ATS</strong> is a system used by employers and 
+                            recruiters to quickly scan a large number of job applications.
+                        </p>
+                        <p class="ats-description">
+                            A high parse rate of your resume ensures that the ATS can read your resume, experience, and skills. This 
+                            increases the chance of getting your resume seen by recruiters.
+                        </p>
+                        <div class="ats-parse-visual">
+                            <div class="ats-progress-track">
+                                <div class="ats-progress-fill" id="ats-progress-fill"></div>
+                                <div class="ats-progress-marker" id="ats-progress-marker">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="#22c55e"><path d="M8 0l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+                                </div>
+                            </div>
+                            <p class="ats-parse-text" id="ats-parse-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resume Preview -->
+                <div class="analysis-section" id="section-preview">
+                    <div class="section-header">
+                        <div class="section-header-left">
+                            <div class="section-icon preview-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 10s4-7 9-7 9 7 9 7-4 7-9 7-9-7-9-7z"/><circle cx="10" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <h2>RESUME PREVIEW</h2>
+                        </div>
+                        <div class="preview-toggle">
+                            <button class="toggle-btn active" id="toggle-original">Original</button>
+                            <button class="toggle-btn" id="toggle-enhanced">Enhanced</button>
+                        </div>
+                    </div>
+                    <div class="resume-preview-card" id="resume-preview-card">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Page 3: Resume Builder -->
+    <section class="page page-builder" id="page-builder">
+        <div class="builder-container">
+            <div class="builder-header">
+                <h1>Enhanced Resume</h1>
+                <p>Your AI-optimized, ATS-friendly resume is ready</p>
+                <div class="builder-actions">
+                    <button class="download-btn" id="download-pdf">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M10 2v12M10 14l-4-4M10 14l4-4M3 16h14"/>
+                        </svg>
+                        Download PDF
+                    </button>
+                    <button class="download-btn secondary" id="download-txt">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M3 3h14v14H3z"/><path d="M7 7h6M7 10h6M7 13h4"/>
+                        </svg>
+                        Download TXT
+                    </button>
+                    <button class="download-btn secondary" id="copy-resume">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <rect x="6" y="6" width="12" height="12" rx="2"/><path d="M4 14V4a2 2 0 012-2h10"/>
+                        </svg>
+                        Copy to Clipboard
+                    </button>
+                </div>
+            </div>
+            <div class="builder-content">
+                <div class="resume-document" id="resume-document">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="analyzer.js"></script>
+    <script src="resume-builder.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
