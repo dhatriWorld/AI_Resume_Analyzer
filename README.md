@@ -3,6 +3,7 @@
 > A fully client-side, AI-powered resume analysis and optimization tool that provides ATS scoring, actionable improvement suggestions, job role recommendations, and generates a professional ATS-friendly resume — all without any backend or API keys required.
 
 ---
+Deployed on Vercel: https://ai-resume-analyzer-88tp.vercel.app/
 
 ## ✨ Features
 
